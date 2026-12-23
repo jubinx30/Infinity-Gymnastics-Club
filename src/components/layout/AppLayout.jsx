@@ -33,7 +33,7 @@ export default function AppLayout() {
       {showChrome && <Header />}
       <main
         ref={mainRef}
-        className={`flex-1 overflow-y-auto overflow-x-hidden no-scrollbar scroll-smooth ${
+        className={`flex-1 overflow-x-clip md:overflow-y-auto no-scrollbar scroll-smooth ${
           showChrome ? 'pb-safe-nav md:pb-6' : ''
         }`}
       >

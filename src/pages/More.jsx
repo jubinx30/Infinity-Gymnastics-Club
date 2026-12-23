@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Info,
   Target,
@@ -16,8 +16,10 @@ import {
   ChevronRight,
   ExternalLink,
   UserCircle,
+  LogOut,
 } from 'lucide-react';
 import PageHeader from '../components/common/PageHeader';
+import Button from '../components/common/Button';
 import { MORE_MENU_SECTIONS } from '../data/navigation';
 import { CLUB_INFO } from '../utils/constants';
 import { useAuth } from '../hooks/useAuth';
@@ -39,7 +41,8 @@ const ICONS = {
 };
 
 export default function More() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   return (
     <div className="space-y-4 pb-6">
@@ -123,6 +126,21 @@ export default function More() {
             </a>
           </div>
         </div>
+
+        {/* Logout Button */}
+        <Button
+          type="button"
+          variant="primary"
+          size="lg"
+          fullWidth
+          onClick={() => {
+            logout();
+            navigate('/login');
+          }}
+        >
+          <LogOut className="h-4 w-4" />
+          Logout
+        </Button>
       </div>
     </div>
   );

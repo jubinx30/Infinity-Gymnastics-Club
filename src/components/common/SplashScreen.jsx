@@ -2,7 +2,7 @@ import { CLUB_INFO } from '../../utils/constants';
 
 export default function SplashScreen({ onFinish }) {
   return (
-    <div className="absolute inset-0 z-50 flex flex-col items-center justify-between bg-gradient-to-b from-[#0a2558] via-[#0d3b86] to-[#1246a0] px-6 py-12 text-white animate-page-in">
+    <div className="fixed md:absolute inset-0 z-50 flex flex-col items-center justify-between bg-gradient-to-b from-[#0a2558] via-[#0d3b86] to-[#1246a0] px-6 py-12 text-white animate-page-in">
       <div />
 
       <div className="flex flex-col items-center text-center space-y-5">
